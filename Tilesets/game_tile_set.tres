@@ -1,0 +1,19 @@
+[gd_resource type="TileSet" format=3 uid="uid://brc886ks6hcot"]
+
+[ext_resource type="Texture2D" uid="uid://d1muljprldo46" path="res://Assets/Terrain/Tileset/Water Background color.png" id="1_m70i2"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_m70i2"]
+texture = ExtResource("1_m70i2")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[resource]
+tile_size = Vector2i(64, 64)
+terrain_set_0/mode = 0
+terrain_set_0/terrain_0/name = "Water"
+terrain_set_0/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
+terrain_set_0/terrain_1/name = "Land"
+terrain_set_0/terrain_1/color = Color(0.5, 0.4375, 0.25, 1)
+terrain_set_0/terrain_2/name = "L 2"
+terrain_set_0/terrain_2/color = Color(0.804807, 0.16688263, 0.5518893, 1)
+sources/0 = SubResource("TileSetAtlasSource_m70i2")

@@ -3,6 +3,8 @@
 [ext_resource type="TileSet" uid="uid://brc886ks6hcot" path="res://Tilesets/game_tile_set.tres" id="1_dgx7x"]
 [ext_resource type="TileSet" uid="uid://bj2xvsklhxnhb" path="res://Tilesets/Land_tile_set.tres" id="2_2stui"]
 [ext_resource type="TileSet" uid="uid://p6ph8itrsehw" path="res://Tilesets/props.tres" id="3_ohsb2"]
+[ext_resource type="PackedScene" uid="uid://l4ps2n7lc38k" path="res://scenes/Player/player.tscn" id="4_wunkq"]
+[ext_resource type="PackedScene" uid="uid://bqc1yl8p7vhlg" path="res://scenes/Player/player_2.tscn" id="5_b6y7k"]
 
 [node name="TestSceneTilemaps" type="Node2D" unique_id=198535773]
 
@@ -33,3 +35,11 @@ tile_set = ExtResource("2_2stui")
 
 [node name="plateauProps" type="TileMapLayer" parent="GameTilemaps" unique_id=1832656537]
 tile_set = ExtResource("3_ohsb2")
+
+[node name="Player" parent="GameTilemaps" unique_id=1065793466 instance=ExtResource("4_wunkq")]
+position = Vector2(577, 326)
+speed = 200
+
+[node name="Player_2" parent="GameTilemaps" unique_id=1646651288 instance=ExtResource("5_b6y7k")]
+position = Vector2(303, 244)
+speed = 200

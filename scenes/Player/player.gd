@@ -1,4 +1,3 @@
-
 extends CharacterBody2D
 
 enum State {
@@ -21,7 +20,6 @@ var facing_right: bool = true
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 
-
 func _ready() -> void:
 	animated_sprite.animation_finished.connect(_on_animation_finished)
 	animated_sprite.play("idle")
@@ -30,8 +28,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	animation_loop()
 	movement_loop()
-
-
+	
 # MOVEMENT
 func movement_loop() -> void:
 
@@ -56,7 +53,6 @@ func movement_loop() -> void:
 	velocity = move_direction.normalized() * speed
 	move_and_slide()
 
-
 # CHANGE STATE AND PLAY ANIMATION
 func change_state(new_state: State, animation_name: String) -> void:
 
@@ -65,8 +61,7 @@ func change_state(new_state: State, animation_name: String) -> void:
 
 	state = new_state
 	animated_sprite.play(animation_name)
-
-
+	
 # ATTACK SYSTEM
 func start_attack() -> void:
 
@@ -76,8 +71,7 @@ func start_attack() -> void:
 		change_state(State.ATTACK1, "attack1")
 	else:
 		change_state(State.ATTACK2, "attack2")
-
-
+		
 # ANIMATION FINISHED
 func _on_animation_finished() -> void:
 
@@ -93,8 +87,7 @@ func _on_animation_finished() -> void:
 				change_state(State.IDLE, "idle")
 			else:
 				change_state(State.RUN, "run")
-
-
+				
 # ANIMATION STATE MACHINE
 func animation_loop() -> void:
 
@@ -121,3 +114,4 @@ func animation_loop() -> void:
 		change_state(State.IDLE, "idle")
 	else:
 		change_state(State.RUN, "run")
+		

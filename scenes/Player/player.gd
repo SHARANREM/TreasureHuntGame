@@ -9,6 +9,12 @@ enum State {
 	SPAWN,
 	GUARD
 }
+enum Floor {
+	LOWER,
+	UPPER
+}
+
+var current_floor: Floor = Floor.LOWER
 
 @export_category("Stats")
 @export var speed: int = 400
@@ -19,7 +25,7 @@ var attack_counter: int = 0
 var facing_right: bool = true
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
-
+@onready var upper_floor = $"../plateau"
 func _ready() -> void:
 	animated_sprite.animation_finished.connect(_on_animation_finished)
 	animated_sprite.play("idle")
@@ -115,3 +121,25 @@ func animation_loop() -> void:
 	else:
 		change_state(State.RUN, "run")
 		
+func enter_upper_floor():
+	current_floor = Floor.UPPER
+	upper_floor.y_sort_enabled = false
+	set_collision_mask_value(1, false)
+	set_collision_mask_value(2, true)
+
+
+func enter_lower_floor():
+	current_floor = Floor.LOWER
+	upper_floor.y_sort_enabled = true
+	set_collision_mask_value(1, true)
+	set_collision_mask_value(2, false)
+	
+	
+func _on_area_2d_body_entered(body: Node2D) -> void:
+
+	if body == self and current_floor == Floor.LOWER:
+		enter_upper_floor()
+		print("Entered Upper Floor")
+	else:
+		enter_lower_floor()
+		print("In Lower Floor")

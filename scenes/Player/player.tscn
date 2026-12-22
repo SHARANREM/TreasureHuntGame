@@ -4,7 +4,7 @@
 [ext_resource type="SpriteFrames" uid="uid://45dorpclkteu" path="res://scenes/Test/PlayerAnim.tres" id="2_1kbk7"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_dvj73"]
-radius = 21.84033
+radius = 15.0
 
 [node name="Player" type="CharacterBody2D" unique_id=1065793466]
 position = Vector2(304, 244)
@@ -16,7 +16,10 @@ sprite_frames = ExtResource("2_1kbk7")
 animation = &"idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=76181732]
-position = Vector2(0, -10)
+position = Vector2(1, -8)
 shape = SubResource("CircleShape2D_dvj73")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=637393277]
+
+[connection signal="child_entered_tree" from="CollisionShape2D" to="." method="_on_collision_shape_2d_child_entered_tree"]
+[connection signal="child_exiting_tree" from="CollisionShape2D" to="." method="_on_collision_shape_2d_child_exiting_tree"]

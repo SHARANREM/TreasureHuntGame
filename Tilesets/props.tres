@@ -30,6 +30,7 @@ texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/texture_origin = Vector2i(0, 90)
 0:0/0/y_sort_origin = 1
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -16, 8, -16, 16, 0, 16, 16, -16, 16, -16, 0)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_momu6"]
 texture = ExtResource("2_cc303")
@@ -47,6 +48,7 @@ texture_region_size = Vector2i(64, 64)
 0:0/animation_frame_7/duration = 1.0
 0:0/0 = 0
 0:0/0/texture_origin = Vector2i(0, 97)
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -16, 8, -16, 16, 0, 16, 8, 8, 16, -8, 16, -16, 8)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_uxogx"]
 texture = ExtResource("3_qta31")
@@ -111,6 +113,7 @@ texture_region_size = Vector2i(64, 64)
 0:0/animation_frame_7/duration = 1.0
 0:0/0 = 0
 0:0/0/texture_origin = Vector2i(0, 61)
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -16, 8, -16, 8, 0, 8, 8, -8, 8, -8, 0)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wenrx"]
 texture = ExtResource("4_momu6")
@@ -164,6 +167,7 @@ texture_region_size = Vector2i(64, 64)
 
 [resource]
 tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_ndh1i")
 sources/1 = SubResource("TileSetAtlasSource_momu6")
 sources/2 = SubResource("TileSetAtlasSource_r0nkh")

@@ -17,10 +17,10 @@ enum Floor {
 }
 
 var current_floor: Floor = Floor.LOWER
+var stair_route = null
 
 @export_category("Stats")
 @export var speed: int = 400
-@export var tileMap: TileMapLayer
 
 var state: State = State.IDLE
 var move_direction: Vector2 = Vector2.ZERO
@@ -51,7 +51,7 @@ func read_movement_input() -> void:
 
 # MOVEMENT
 func movement_loop() -> void:
-
+	print(self.z_index)
 	if move_direction.x > 0:
 		facing_right = true
 	elif move_direction.x < 0:
@@ -66,22 +66,13 @@ func movement_loop() -> void:
 
 	
 	var final_velocity = move_direction.normalized() * speed
-
-	if "stair" in get_tile_name():
-
-		var stair_axis = Vector2(1, -1).normalized()
-		var input_direction = move_direction.normalized()
-		var climb_input = input_direction.dot(stair_axis)
-
-		if climb_input > 0.1:
-			final_velocity = stair_axis * speed
-		elif climb_input < -0.1:
-			final_velocity = -stair_axis * speed
-		else:
-			final_velocity = Vector2.ZERO
+	if is_instance_valid(stair_route):
+		final_velocity = stair_route.walk_velocity(global_position, move_direction, speed)
 
 	velocity = final_velocity
 	move_and_slide()
+	if is_instance_valid(stair_route):
+		stair_route.update_floor(self)
 
 
 
@@ -144,40 +135,19 @@ func animation_loop() -> void:
 		change_state(State.RUN, "run")
 
 
-# FLOOR TRANSITIONS
-func _on_stairs_top_body_entered(body: Node2D) -> void:
+# Shared stair route interface
+func enter_stair_route(route: Area2D) -> void:
+	if not is_instance_valid(stair_route) and route.can_enter(global_position, current_floor):
+		stair_route = route
 
-	if body != self:
+func leave_stair_route(route: Area2D) -> void:
+	if stair_route == route:
+		stair_route = null
+
+func set_stair_floor(floor_value: int) -> void:
+	if current_floor == floor_value:
 		return
-
-	current_floor = Floor.UPPER
-	set_collision_mask_value(1, false)
-	set_collision_mask_value(2, true)
-	z_index = 2
-
-
-func _on_stairs_bottom_body_entered(body: Node2D) -> void:
-
-	if body != self:
-		return
-
-	current_floor = Floor.LOWER
-	set_collision_mask_value(1, true)
-	set_collision_mask_value(2, false)
-	z_index = 1
-
-
-# TILE DETECTION
-func get_tile_name() -> String:
-
-	if tileMap == null:
-		return ""
-
-	var search_position = global_position + Vector2(0, 10)
-	var tile_position = tileMap.local_to_map(tileMap.to_local(search_position))
-	var tile_data = tileMap.get_cell_tile_data(tile_position)
-
-	if tile_data:
-		return str(tile_data.get_custom_data("tileName"))
-
-	return ""
+	current_floor = floor_value as Floor
+	set_collision_mask_value(1, current_floor == Floor.LOWER)
+	set_collision_mask_value(2, current_floor == Floor.UPPER)
+	z_index = 1 if current_floor == Floor.LOWER else 2

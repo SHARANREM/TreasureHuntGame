@@ -7,8 +7,16 @@ enum State {
 	TALK
 }
 
+enum Floor {
+	LOWER,
+	UPPER
+}
+
+var current_floor: Floor = Floor.LOWER
+
 @export_category("Stats")
 @export var speed: int = 400
+@export var tileMap: TileMapLayer
 
 var state: State = State.IDLE
 var move_direction: Vector2 = Vector2.ZERO
@@ -23,15 +31,19 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	read_movement_input()
 	movement_loop()
 	animation_loop()
 
 
-# MOVEMENT
-func movement_loop() -> void:
-
+# INPUT
+func read_movement_input() -> void:
 	move_direction.x = int(Input.is_action_pressed("hright")) - int(Input.is_action_pressed("hleft"))
 	move_direction.y = int(Input.is_action_pressed("hdown")) - int(Input.is_action_pressed("hup"))
+
+
+# MOVEMENT
+func movement_loop() -> void:
 
 	# Remember facing direction
 	if move_direction.x > 0:
@@ -45,13 +57,33 @@ func movement_loop() -> void:
 	# Cannot move while talking
 	if state == State.TALK:
 		velocity = Vector2.ZERO
-	else:
-		velocity = move_direction.normalized() * speed
+		move_and_slide()
+		return
 
+	# Normal movement
+	var final_velocity = move_direction.normalized() * speed
+
+	# Diagonal stair movement
+	if "stair" in get_tile_name():
+
+		var stair_axis = Vector2(1, -1).normalized()
+		var input_direction = move_direction.normalized()
+		var climb_input = input_direction.dot(stair_axis)
+
+		if climb_input > 0.1:
+			final_velocity = stair_axis * speed
+
+		elif climb_input < -0.1:
+			final_velocity = -stair_axis * speed
+
+		else:
+			final_velocity = Vector2.ZERO
+
+	velocity = final_velocity
 	move_and_slide()
 
 
-# CHANGE STATE AND PLAY ANIMATION
+# CHANGE STATE
 func change_state(new_state: State, animation_name: String) -> void:
 
 	if state == new_state:
@@ -89,3 +121,42 @@ func animation_loop() -> void:
 		change_state(State.IDLE, "idle")
 	else:
 		change_state(State.RUN, "run")
+
+
+# FLOOR TRANSITIONS
+func _on_stairs_top_body_entered(body: Node2D) -> void:
+
+	if body != self:
+		return
+
+	current_floor = Floor.UPPER
+	set_collision_mask_value(1, false)
+	set_collision_mask_value(2, true)
+	z_index = 2
+
+
+func _on_stairs_bottom_body_entered(body: Node2D) -> void:
+
+	if body != self:
+		return
+
+	current_floor = Floor.LOWER
+	set_collision_mask_value(1, true)
+	set_collision_mask_value(2, false)
+	z_index = 1
+
+
+# TILE DETECTION
+func get_tile_name() -> String:
+
+	if tileMap == null:
+		return ""
+
+	var search_position = global_position + Vector2(0, 10)
+	var tile_position = tileMap.local_to_map(tileMap.to_local(search_position))
+	var tile_data = tileMap.get_cell_tile_data(tile_position)
+
+	if tile_data:
+		return str(tile_data.get_custom_data("tileName"))
+
+	return ""

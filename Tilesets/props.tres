@@ -74,6 +74,7 @@ texture_region_size = Vector2i(64, 64)
 0:0/animation_frame_6/duration = 1.0
 0:0/animation_frame_7/duration = 1.0
 0:0/0 = 0
+0:0/0/y_sort_origin = -20
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_am5nj"]
 texture = ExtResource("4_vrypr")
@@ -89,6 +90,7 @@ texture_region_size = Vector2i(64, 64)
 0:0/animation_frame_5/duration = 1.0
 0:0/animation_frame_6/duration = 1.0
 0:0/0 = 0
+0:0/0/y_sort_origin = -14
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_f35fb"]
 texture = ExtResource("5_akmjy")
@@ -105,24 +107,31 @@ texture_region_size = Vector2i(64, 64)
 0:0/animation_frame_6/duration = 1.0
 0:0/animation_frame_7/duration = 1.0
 0:0/0 = 0
+0:0/0/y_sort_origin = -10
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_maii5"]
 texture = ExtResource("6_n0oxb")
 texture_region_size = Vector2i(32, 32)
 0:0/size_in_atlas = Vector2i(2, 2)
 0:0/0 = 0
+0:0/0/y_sort_origin = -10
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-26.666668, 5.333334, 5.333334, -16, 16, -5.333333, 21.333336, 0, 21.333336, 10.666668, 10.666668, 21.333336, -16, 16)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_c0qt4"]
 texture = ExtResource("7_y14oy")
 texture_region_size = Vector2i(32, 32)
 0:0/size_in_atlas = Vector2i(2, 2)
 0:0/0 = 0
+0:0/0/y_sort_origin = -10
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 0, 5.333334, -10.666666, 10.666668, -5.333333, 16, 0, 16, 10.666668, 10.666668, 16, -10.666666, 16)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5vi58"]
 texture = ExtResource("8_kes3x")
 texture_region_size = Vector2i(32, 32)
 0:0/size_in_atlas = Vector2i(2, 2)
 0:0/0 = 0
+0:0/0/y_sort_origin = -16
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-26.666668, -5.333333, -5.333333, -16, 10.666668, -16, 16, -10.666666, 21.333336, 0, 26.666668, 10.666668, 10.666668, 16, -5.333333, 21.333336, -16, 16)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0bfx6"]
 texture = ExtResource("9_cpl5a")
@@ -264,26 +273,35 @@ texture_region_size = Vector2i(64, 64)
 0:0/animation_frame_7/duration = 1.0
 0:0/0 = 0
 0:0/0/texture_origin = Vector2i(0, 60)
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5.333333, -16, 10.666668, -21.333334, 10.666668, -5.333333, 10.666668, 5.333334, -5.333333, 5.333334)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qta31"]
 texture = ExtResource("5_hc4m2")
 texture_region_size = Vector2i(64, 64)
 1:3/0 = 0
+1:3/0/y_sort_origin = -24
+1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5.333333, -21.333334, 10.666668, -21.333334, 16, -10.666666, 21.333336, 0, 21.333336, 5.333334, 5.333334, 10.666668, -21.333334, 5.333334)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vrypr"]
 texture = ExtResource("6_ysg0m")
 texture_region_size = Vector2i(64, 64)
 1:3/0 = 0
+1:3/0/y_sort_origin = -12
+1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5.333333, -10.666666, 10.666668, -10.666666, 16, 10.666668, -5.333333, 16, -16, 0)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_akmjy"]
 texture = ExtResource("7_mlhd1")
 texture_region_size = Vector2i(64, 64)
 1:3/0 = 0
+1:3/0/y_sort_origin = -26
+1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5.333333, -21.333334, 5.333334, -21.333334, 10.666668, 0, 0, 5.333334, -10.666666, 0)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lmvgn"]
 texture = ExtResource("8_lpg6s")
 texture_region_size = Vector2i(64, 64)
 1:3/0 = 0
+1:3/0/y_sort_origin = -28
+1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-5.333333, -21.333334, 5.333334, -21.333334, 10.666668, 0, -5.333333, 0)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yofkj"]
 texture = ExtResource("12_lmvgn")
@@ -300,13 +318,15 @@ texture_region_size = Vector2i(64, 64)
 0:0/animation_frame_6/duration = 1.0
 0:0/animation_frame_7/duration = 1.0
 0:0/0 = 0
-0:0/0/y_sort_origin = 11
+0:0/0/y_sort_origin = -21
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sf6y1"]
 texture = ExtResource("21_auds7")
 texture_region_size = Vector2i(32, 32)
 0:0/size_in_atlas = Vector2i(2, 2)
 0:0/0 = 0
+0:0/0/y_sort_origin = -6
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-10.666666, 0, 0, -5.333333, 10.666668, 0, 16, 10.666668, 0, 16, -16, 10.666668)
 
 [resource]
 tile_size = Vector2i(32, 32)

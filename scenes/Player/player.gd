@@ -51,7 +51,8 @@ func read_movement_input() -> void:
 
 # MOVEMENT
 func movement_loop() -> void:
-	print(self.z_index)
+	#print(self.y_sort_enabled)
+	#print(self.z_index)
 	if move_direction.x > 0:
 		facing_right = true
 	elif move_direction.x < 0:
@@ -150,4 +151,4 @@ func set_stair_floor(floor_value: int) -> void:
 	current_floor = floor_value as Floor
 	set_collision_mask_value(1, current_floor == Floor.LOWER)
 	set_collision_mask_value(2, current_floor == Floor.UPPER)
-	z_index = 1 if current_floor == Floor.LOWER else 2
+	z_index = 1 if current_floor == Floor.LOWER else 3

@@ -126,4 +126,4 @@ func set_stair_floor(floor_value: int) -> void:
 	current_floor = floor_value as Floor
 	set_collision_mask_value(1, current_floor == Floor.LOWER)
 	set_collision_mask_value(2, current_floor == Floor.UPPER)
-	z_index = 1 if current_floor == Floor.LOWER else 2
+	z_index = 1 if current_floor == Floor.LOWER else 3

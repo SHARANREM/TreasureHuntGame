@@ -8,6 +8,7 @@
 [ext_resource type="TileSet" uid="uid://ddk10en3gtyua" path="res://Tilesets/buildings.tres" id="5_4ww24"]
 [ext_resource type="PackedScene" uid="uid://tu1m8r77p7o8" path="res://scenes/Stairs/stair_route.tscn" id="5_rrk7o"]
 [ext_resource type="PackedScene" uid="uid://l4ps2n7lc38k" path="res://scenes/Player/player.tscn" id="6_l5u1e"]
+[ext_resource type="PackedScene" uid="uid://bqc1yl8p7vhlg" path="res://scenes/Player/player_2.tscn" id="9_rlw8o"]
 
 [node name="DragonQuestLand" type="Node2D" unique_id=1126767167]
 y_sort_enabled = true
@@ -111,3 +112,8 @@ top_offset = Vector2(-37.625, -34.0625)
 z_index = 1
 y_sort_enabled = true
 position = Vector2(2303, -2408)
+
+[node name="Player_2" parent="." unique_id=1257535994 instance=ExtResource("9_rlw8o")]
+z_index = 1
+y_sort_enabled = true
+position = Vector2(1922, -2478)
